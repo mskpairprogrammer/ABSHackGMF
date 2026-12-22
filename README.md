@@ -1,5 +1,25 @@
 # Hackathon-2025-GMF
 
+> **Team hackathon project (2025).** A LangGraph multi-agent system on AWS Bedrock that reads SEC filings for
+> auto-loan asset-backed securities, stores portfolio metrics in DynamoDB, and answers questions with an AI assistant and charts.
+
+## My part
+
+<!-- SEN: check this against what you remember, fix anything wrong, add what isn't in the commits, then delete this comment. -->
+The first commit is the team's starting code: the Streamlit dashboard that extracts loan metrics from ABS-EE
+filings into DynamoDB with Bedrock. My commit added the multi-agent layer on top of it:
+
+- `src/langgraph_orchestrator.py`: a LangGraph state graph that manages the conversation and routing
+- `src/agent_orchestrator.py`: routes each question to a specialized agent by data type
+- `src/form_10d_agent.py` and `src/form_424h_agent.py`: agents for Form 10-D and Form 424H filings
+- `src/visualization_agent.py`: picks the right dashboard charts for a question
+- `src/s3_utils.py`: reading filings from S3
+- The architecture write-ups and diagrams ([ARCHITECTURE.md](ARCHITECTURE.md),
+  [LANGGRAPH_ARCHITECTURE.md](LANGGRAPH_ARCHITECTURE.md), [DIAGRAMS.md](DIAGRAMS.md))
+
+[fill in: anything else you did, such as design decisions, the demo or presenting.]
+
+
 Auto Loan Metrics Extraction and DynamoDB Storage System
 
 This Python project extracts key metrics from SEC ABS-EE (Asset-Backed Securities) filings for auto loans and stores them in AWS DynamoDB. It processes data from companies like GM Financial, Ford, AmeriCredit, and others.
